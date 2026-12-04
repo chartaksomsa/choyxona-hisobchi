@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Fokusdagi maydon sarlavha va pastki menyu ostida qolmasligi uchun */
+html {
+  scroll-padding-top: 90px;
+  scroll-padding-bottom: 110px;
+}
+
 html, body, #root {
   height: 100%;
   margin: 0;
