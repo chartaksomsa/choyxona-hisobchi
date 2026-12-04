@@ -1980,6 +1980,7 @@ function QuickAddForm({ category, expenseCat, onSubmit, variant = 'income', work
             <label className="block">
               <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider">Ishchilar yedi (dona, ixtiyoriy)</span>
               <input type="text" inputMode="decimal" value={qtyEaten} onChange={(e) => setQtyEaten(e.target.value)} placeholder="0"
+                onKeyDown={(e) => { if (e.key === "Enter") submit(); }}
                 className="w-full mt-1 px-3 py-2 border border-stone-300 dark:border-slate-600 rounded-lg text-sm font-semibold focus:border-amber-600 outline-none" />
             </label>
           )}
