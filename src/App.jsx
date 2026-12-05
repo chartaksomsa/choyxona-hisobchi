@@ -30,13 +30,15 @@ const fmt = (n) => {
 };
 const fmtSom = (n) => `${fmt(n)} so'm`;
 
-// "230k" yoki "230К" → 230000, "1.5m" → 1500000
+// "230k" yoki "230К" yoki "230." → 230000, "1.5m" → 1500000
 function parseAmount(input) {
   if (input == null || input === '') return 0;
   if (typeof input === 'number') return input;
   let s = String(input).trim().toLowerCase().replace(/\s/g, '').replace(/,/g, '.');
   // Kirill 'к' va 'м' ni lotinga o'tkazamiz
   s = s.replace(/к/g, 'k').replace(/м/g, 'm');
+  // Oxiridagi nuqta = ming: "100." → 100000, "1.5." → 1500 (vergul ham bo'ladi: "100,")
+  if (/^-?\d+(?:\.\d+)?\.$/.test(s)) return Math.round(parseFloat(s.slice(0, -1)) * 1000);
   const m = s.match(/^(-?\d+(?:\.\d+)?)\s*([km])?$/);
   if (!m) return Number(s) || 0;
   const n = parseFloat(m[1]);
@@ -1513,7 +1515,7 @@ function CashRegisterCard({ date, cashRegister, totalIncome, totalCashless, cash
             </span>
             <input type="text" inputMode="decimal" value={countedCash}
               onChange={(e) => { setCountedCash(e.target.value); setDirty(true); }}
-              placeholder="230000 / 230k"
+              placeholder="230000 / 230k / 230."
               onKeyDown={(e) => { if (e.key === "Enter" && dirty) save(); }}
               className="w-full mt-1 px-3 py-2.5 border border-stone-300 dark:border-slate-600 rounded-lg text-base font-bold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none bg-white dark:bg-slate-800" />
           </label>
